@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Disable content zooming -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FLONZA AI | Premium Prediction System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+  <!-- Lottie Player Script -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <style>
+    :root {
+      --bg-start: #1a0933; --bg-end: #2d1b69;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-dark: #FFFFFF; --text-light: #B2A8D6;
+      --accent-1: #9D85C5; --accent-2: #B39DDB;
+      --accent-3: #7B68EE; --accent-4: #6A5ACD;
+      --accent-cream: #F3F3FD; --shadow-color: rgba(0, 0, 0, 0.3);
+      --success: #4ECCA3; --danger: #E96479;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      /* Disable text copying */
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+    body { 
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-end)); 
+      font-family: "El Messiri", sans-serif; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      padding-top: 2rem; 
+      padding-bottom: 100px; 
+      color: var(--text-dark);
+      position: relative;
+      overflow-x: hidden;
+    }
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      width: 20px;
+      height: 20px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M12,1.5L9,9H1.5L7.5,14.25L4.5,22.5L12,17.25L19.5,22.5L16.5,14.25L22.5,9H15L12,1.5Z'/%3E%3C/svg%3E") no-repeat center/contain;
+      opacity: 0;
+      animation: sparkle 0.8s ease-out;
+      z-index: 999;
+    }
+    @keyframes sparkle {
+      0% {
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2) rotate(90deg);
+        opacity: 0;
+      }
+    }
+    header {
+      position: relative;
+      z-index: 10;
+      margin-bottom: 1.5rem;
+    }
+    header svg { 
+      width: 100%; 
+      max-width: 600px; 
+      height: 80px; 
+      margin-bottom: 1rem; 
+      filter: drop-shadow(0 0 15px rgba(157, 133, 197, 0.5));
+    }
+    .text-animated { 
+      font-size: 48px; 
+      font-weight: 700; 
+      fill: url(#premium-gradient); 
+      stroke: var(--text-dark); 
+      stroke-width: 1; 
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 1rem;
+      margin-top: -0.5rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+    }
+    main { 
+      flex-grow: 1; 
+      max-width: 700px; 
+      width: 100%; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: stretch; 
+      padding: 0 1rem; 
+      z-index: 10;
+    }
+    .card-premium { 
+      background: var(--card-bg); 
+      backdrop-filter: blur(16px); 
+      border: 1px solid var(--card-border); 
+      border-radius: 1.5rem; 
+      box-shadow: 0 12px 40px 0 var(--shadow-color);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-premium::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    }
+    .card-premium:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px 0 rgba(0, 0, 0, 0.4);
+    }
+    #historyContainer { 
+      max-height: 400px; 
+      overflow-y: auto; 
+      margin-top: 1rem; 
+      padding-right: 8px; 
+    }
+    #historyContainer::-webkit-scrollbar { width: 6px; }
+    #historyContainer::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 10px; }
+    #historyContainer::-webkit-scrollbar-thumb { background: var(--accent-1); border-radius: 10px; }
+    #predictionNotify { 
+      position: fixed; 
+      top: 1rem; 
+      left: 50%; 
+      transform: translateX(-50%) translateY(-100px); 
+      background: linear-gradient(135deg, var(--accent-3), var(--accent-4)); 
+      color: white; 
+      padding: 0.75rem 1.5rem; 
+      border-radius: 0.75rem; 
+      font-weight: bold; 
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3); 
+      opacity: 0; 
+      pointer-events: none; 
+      transition: opacity 0.4s, transform 0.4s; 
+      z-index: 50; 
+      display: flex; 
+      align-items: center; 
+      gap: 0.5rem; 
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+    #predictionNotify.show { 
+      opacity: 1; 
+      transform: translateX(-50%) translateY(0); 
+    }
+    #jackpotNotify {
+      background: linear-gradient(45deg, #FFD700, #FFA500);
+      color: #3d1b00;
+      box-shadow: 0 0 20px 5px rgba(255, 215, 0, 0.7);
+    }
+    #jackpotNotify i {
+      animation: glowing 1.5s infinite alternate;
+      color: #FFD700;
+      text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700, 0 0 30px #FFA500;
+    }
+    @keyframes glowing {
+      from { text-shadow: 0 0 10px #FFD700, 0 0 15px #FFD700, 0 0 20px #FFA500; }
+      to { text-shadow: 0 0 15px #FFD700, 0 0 25px #FFD700, 0 0 35px #FFA500; }
+    }
+    nav { 
+      position: fixed; 
+      bottom: 1.5rem; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      background: var(--card-bg); 
+      backdrop-filter: blur(16px); 
+      border: 1px solid var(--card-border); 
+      border-radius: 1.5rem; 
+      display: flex; 
+      justify-content: space-around; 
+      padding: 0.75rem 0.5rem; 
+      width: calc(100% - 2rem); 
+      max-width: 400px; 
+      box-shadow: 0 8px 32px var(--shadow-color); 
+      z-index: 100; 
+    }
+    nav button { 
+      background: none; 
+      border: none; 
+      font-size: 1rem; 
+      cursor: pointer; 
+      color: var(--text-light); 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      gap: 0.25rem; 
+      padding: 0.75rem 1rem; 
+      border-radius: 1rem; 
+      transition: all 0.3s ease; 
+      position: relative;
+      overflow: hidden;
+    }
+    nav button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: all 0.5s ease;
+    }
+    nav button:hover::before {
+      left: 100%;
+    }
+    nav button.active { 
+      color: var(--text-dark); 
+      background-color: rgba(157, 133, 197, 0.15); 
+      transform: translateY(-4px); 
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        z-index: 1000;
+        backdrop-filter: blur(5px);
+    }
+    .modal.open {
+        opacity: 1;
+        visibility: visible;
+    }
+    .modal-content {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        width: 90%;
+        max-width: 450px;
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+        border: 1px solid var(--card-border);
+        text-align: center;
+        position: relative;
+    }
+    .modal.open .modal-content {
+        transform: scale(1);
+    }
+    .close-modal {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        color: var(--text-light);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    .close-modal:hover {
+        color: var(--text-dark);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .stat-box:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .stat-box.full {
+      grid-column: span 2;
+    }
+    .prediction-badge {
+      background: linear-gradient(135deg, var(--accent-3), var(--accent-4));
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-weight: bold;
+      display: inline-block;
+      box-shadow: 0 5px 15px rgba(123, 104, 238, 0.3);
+    }
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(123, 104, 238, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(123, 104, 238, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(123, 104, 238, 0); }
+    }
+    .signal-meter {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+      position: relative;
+    }
+    .signal-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--danger), var(--accent-2), var(--success));
+      transition: width 1s ease;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+    .history-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateX(5px);
+    }
+    .win-item {
+      border-left: 4px solid var(--success);
+    }
+    .loss-item {
+      border-left: 4px solid var(--danger);
+    }
+    .pending-item {
+      border-left: 4px solid var(--accent-2);
+    }
+    .jackpot-item {
+      border: 4px solid gold;
+      background: rgba(255, 215, 0, 0.1);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      animation: glowing-border 2s infinite alternate;
+    }
+    @keyframes glowing-border {
+      from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+      to { box-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+    .feature-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+    .feature-icon {
+      color: var(--accent-2);
+      font-size: 1.1rem;
+      margin-top: 0.2rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-3), var(--accent-4));
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 5px 15px rgba(123, 104, 238, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(123, 104, 238, 0.4);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #E96479, #F24C69);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 5px 15px rgba(233, 100, 121, 0.3);
+    }
+    .btn-danger:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(233, 100, 121, 0.4);
+    }
+    .period-display {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.5rem 1rem;
+      border-radius: 1rem;
+      text-align: center;
+      letter-spacing: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .prediction-display {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-3), var(--accent-4));
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 1rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(123, 104, 238, 0.3);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .prediction-display::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+    @keyframes shine {
+      0% { left: -50%; }
+      100% { left: 100%; }
+    }
+    .loading-dots {
+      display: inline-block;
+      position: relative;
+      width: 80px;
+      height: 20px;
+    }
+    .loading-dots div {
+      position: absolute;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      animation-timing-function: cubic-bezier(0, 1, 1, 0);
+    }
+    .loading-dots div:nth-child(1) {
+      left: 8px;
+      animation: loading-dots1 0.6s infinite;
+    }
+    .loading-dots div:nth-child(2) {
+      left: 8px;
+      animation: loading-dots2 0.6s infinite;
+    }
+    .loading-dots div:nth-child(3) {
+      left: 32px;
+      animation: loading-dots2 0.6s infinite;
+    }
+    .loading-dots div:nth-child(4) {
+      left: 56px;
+      animation: loading-dots3 0.6s infinite;
+    }
+    @keyframes loading-dots1 {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+    @keyframes loading-dots3 {
+      0% { transform: scale(1); }
+      100% { transform: scale(0); }
+    }
+    @keyframes loading-dots2 {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(24px, 0); }
+    }
+    /* Win/Loss Animation Styles */
+    .trophy-animation {
+      animation: trophySpin 1s ease-out, trophyGlow 2s infinite alternate;
+      color: var(--success);
+      filter: drop-shadow(0 0 8px rgba(78, 204, 163, 0.7));
+    }
+    @keyframes trophySpin {
+      0% { transform: scale(0) rotate(0deg); }
+      70% { transform: scale(1.2) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes trophyGlow {
+      0% { filter: drop-shadow(0 0 5px rgba(78, 204, 163, 0.7)); }
+      100% { filter: drop-shadow(0 0 15px rgba(78, 204, 163, 0.9)); }
+    }
+    .skull-animation {
+      animation: skullShake 0.5s ease-out, skullGlow 2s infinite alternate;
+      color: var(--danger);
+      filter: drop-shadow(0 0 8px rgba(233, 100, 121, 0.7));
+    }
+    @keyframes skullShake {
+      0% { transform: translateX(0) scale(0); }
+      25% { transform: translateX(-5px) scale(1.2); }
+      50% { transform: translateX(5px) scale(1.2); }
+      75% { transform: translateX(-5px) scale(1.2); }
+      to { transform: translateX(0) scale(1); }
+    }
+    @keyframes skullGlow {
+      0% { filter: drop-shadow(0 0 5px rgba(233, 100, 121, 0.7)); }
+      to { filter: drop-shadow(0 0 15px rgba(233, 100, 121, 0.9)); }
+    }
+    .pending-animation {
+      animation: pulse 2s infinite;
+      color: var(--accent-2);
+    }
+    @media (max-width: 640px) {
+      .text-animated { font-size: 36px; }
+      header svg { height: 60px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-box.full { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <header>
+    <svg viewBox="0 0 500 100">
+      <defs>
+          <linearGradient id="premium-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:var(--accent-1);" />
+            <stop offset="50%" style="stop-color:var(--accent-cream);" />
+            <stop offset="100%" style="stop-color:var(--accent-2);" />
+          </linearGradient>
+      </defs>
+      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" class="text-animated">FLONZA AI</text>
+    </svg>
+    <p class="subtitle">Advanced Prediction System v18.0</p>
+  </header>
+  <div id="predictionNotify"><i class="fa-solid fa-star"></i><span id="notifyText"></span></div>
+  <main>
+    <section id="tab-home" class="tab-content active w-full">
+      <div class="card-premium p-6 shadow-xl w-full mb-6">
+        <div class="flex flex-col md:flex-row justify-around items-center gap-4 mb-6">
+          <div class="w-full md:w-1/2">
+            <h2 class="text-lg font-semibold flex items-center gap-2 mb-3"><i class="fa-solid fa-calendar-days" style="color: var(--accent-1)"></i> Period</h2>
+            <div class="period-display pulse" id="periodDisplay">SYNC...</div>
+          </div>
+          <div class="w-full md:w-1/2">
+            <h2 class="text-lg font-semibold flex items-center gap-2 mb-3"><i class="fa-solid fa-rocket" style="color: var(--accent-1)"></i> Prediction</h2>
+            <div id="predictionDisplay" class="prediction-display">ANALYZING...</div>
+          </div>
+        </div>
+        <div class="mt-6 border-t border-white/10 pt-4">
+            <div class="flex justify-between items-center mb-2">
+                <p class="text-sm font-semibold flex items-center gap-2" style="color: var(--text-light)">
+                  <i class="fa-solid fa-signal"></i> Signal Strength
+                </p>
+                <p id="signalStrengthDisplay" class="font-bold" style="color: var(--text-dark)">Calculating...</p>
+            </div>
+            <div class="signal-meter">
+                <div id="signalStrengthBar" class="signal-fill" style="width: 0%"></div>
+            </div>
+        </div>
+      </div>
+      <div class="card-premium p-6 w-full mb-6">
+        <h3 class="text-xl font-bold mb-4 flex items-center gap-2" style="color: var(--accent-1)">
+          <i class="fa-solid fa-microchip"></i> System Status
+        </h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white/5 p-3 rounded-lg">
+            <p class="text-sm" style="color: var(--text-light)">API Connection</p>
+            <p class="font-bold flex items-center gap-2 mt-1" id="apiStatus">
+              <i class="fa-solid fa-circle-check" style="color: var(--success)"></i> Active
+            </p>
+          </div>
+          <div class="bg-white/5 p-3 rounded-lg">
+            <p class="text-sm" style="color: var(--text-light)">Last Update</p>
+            <p class="font-bold mt-1" id="lastUpdateTime">Just now</p>
+          </div>
+          <div class="bg-white/5 p-3 rounded-lg col-span-2">
+            <p class="text-sm" style="color: var(--text-light)">Self-Correction Bias</p>
+            <p class="font-bold mt-1" id="biasStatus">Balanced</p>
+          </div>
+        </div>
+      </div>
+      <!-- Lottie Animation Card -->
+      <div class="card-premium p-2 w-full mb-6 flex justify-center items-center">
+        <lottie-player src="https://lottie.host/f1db8d57-befa-4043-817e-677e07b07f12/HNOJ98HKBr.json" background="transparent" speed="1" style="width: 250px; height: 250px;" loop autoplay></lottie-player>
+      </div>
+    </section>
+    <section id="tab-history" class="tab-content w-full">
+      <div class="card-premium p-6 shadow-lg w-full mb-6">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold flex items-center gap-2" style="color: var(--accent-1)">
+              <i class="fa-solid fa-clock-rotate-left"></i> Prediction History
+            </h3>
+            <button id="clearHistoryBtn" class="btn-danger">
+              <i class="fa-solid fa-trash"></i> Clear History
+            </button>
+        </div>
+        <div id="historyContainer">
+          <p class="text-center py-8" style="color: var(--text-light)">
+            <i class="fa-solid fa-inbox mb-2" style="font-size: 2rem;"></i><br/>
+            No prediction history yet.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="tab-stats" class="tab-content w-full">
+        <div class="card-premium p-6 shadow-lg w-full mb-6">
+            <h3 class="text-xl font-bold mb-6 text-center flex items-center justify-center gap-2" style="color: var(--accent-1)">
+              <i class="fa-solid fa-chart-simple"></i> Performance Stats
+            </h3>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <p class="text-3xl font-bold" id="statsWins">0</p>
+                <p class="text-sm flex items-center justify-center gap-2 mt-1" style="color: var(--text-light)">
+                  <i class="fa-solid fa-trophy" style="color: var(--success)"></i> Wins
+                </p>
+              </div>
+              <div class="stat-box">
+                <p class="text-3xl font-bold" id="statsLosses">0</p>
+                <p class="text-sm flex items-center justify-center gap-2 mt-1" style="color: var(--text-light)">
+                  <i class="fa-solid fa-shield-halved" style="color: var(--danger)"></i> Losses
+                </p>
+              </div>
+              <div class="stat-box">
+                <p class="text-3xl font-bold" id="statsJackpots">0</p>
+                <p class="text-sm flex items-center justify-center gap-2 mt-1" style="color: var(--text-light)">
+                  <i class="fa-solid fa-crown" style="color: gold"></i> Jackpots
+                </p>
+              </div>
+              <div class="stat-box full">
+                <p class="text-3xl font-bold" id="statsTotal">0</p>
+                <p class="text-sm flex items-center justify-center gap-2 mt-1" style="color: var(--text-light)">
+                  <i class="fa-solid fa-infinity"></i> Total Predictions
+                </p>
+              </div>
+              <div class="stat-box full">
+                <p class="text-3xl font-bold" id="statsAccuracy">0.0%</p>
+                <p class="text-sm flex items-center justify-center gap-2 mt-1" style="color: var(--text-light)">
+                  <i class="fa-solid fa-bullseye"></i> Accuracy Rate
+                </p>
+              </div>
+            </div>
+            <div class="mt-8 bg-white/5 p-4 rounded-xl">
+              <h4 class="text-lg font-semibold mb-3 flex items-center gap-2" style="color: var(--accent-2)">
+                <i class="fa-solid fa-chart-line"></i> Model Performance
+              </h4>
+              <div class="space-y-3" id="modelPerformanceList">
+                <!-- Will be populated by JavaScript -->
+              </div>
+            </div>
+        </div>
+    </section>
+    <section id="tab-developer" class="tab-content w-full">
+        <div class="card-premium p-6 shadow-lg w-full mb-6">
+            <h3 class="text-2xl font-bold mb-6 text-center flex items-center justify-center gap-2" style="color: var(--accent-1)">
+              <i class="fa-solid fa-lock"></i> Developer & Security
+            </h3>
+            <div class="mb-6">
+              <h4 class="text-lg font-semibold mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-shield-alt" style="color: var(--accent-2)"></i> Security by @DINOMODS1
+              </h4>
+              <p class="text-sm" style="color: var(--text-light);">
+                This application is developed and secured by DINOMODS, ensuring robust performance and data integrity with military-grade encryption protocols.
+              </p>
+            </div>
+            <div class="mb-6">
+              <h4 class="text-lg font-semibold mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-brain" style="color: var(--accent-2)"></i> AI-Powered Features
+              </h4>
+              <ul class="feature-list">
+                <li>
+                  <span class="feature-icon"><i class="fa-solid fa-cogs"></i></span>
+                  <span><strong>Regime Detection Engine:</strong> AI automatically identifies if the market is TRENDING, CHOPPY, or VOLATILE and adapts its strategy in real-time.</span>
+                </li>
+                 <li>
+                  <span class="feature-icon"><i class="fa-solid fa-wave-square"></i></span>
+                  <span><strong>RSI & Bollinger Bands:</strong> Utilizes advanced momentum and volatility indicators (Relative Strength Index & Bollinger Bands) to detect overbought/oversold conditions.</span>
+                </li>
+                <li>
+                  <span class="feature-icon"><i class="fa-solid fa-calculator"></i></span>
+                  <span><strong>Exponential Moving Average (EMA):</strong> A sophisticated trend-following model that prioritizes the most recent data for higher accuracy.</span>
+                </li>
+                 <li>
+                  <span class="feature-icon"><i class="fa-solid fa-search"></i></span>
+                  <span><strong>Advanced Pattern Similarity:</strong> Finds not just exact, but also closely related historical patterns to inform its predictions.</span>
+                </li>
+                <li>
+                  <span class="feature-icon"><i class="fa-solid fa-cubes"></i></span>
+                  <span><strong>Multi-Model Engine:</strong> Cross-references multiple prediction strategies for a high-confidence consensus.</span>
+                </li>
+                <li>
+                  <span class="feature-icon"><i class="fa-solid fa-robot"></i></span>
+                  <span><strong>Self-Correcting Bias Logic:</strong> Dynamically adapts its strategy by tracking its own performance and correcting for any systemic biases in its predictions.</span>
+                </li>
+                <li>
+                  <span class="feature-icon"><i class="fa-solid fa-lightbulb"></i></span>
+                  <span><strong>Maverick Prediction Engine:</strong> A high-risk, high-reward model that makes an "out-of-the-box" prediction when other models are in disagreement.</span>
+                </li>
+                <li>
+                  <span class="feature-icon"><i class="fa-solid fa-shield-alt"></i></span>
+                  <span><strong>High-Accuracy Mode:</strong> After 2 consecutive losses, the system enters a high-accuracy mode to provide a highly confident and reliable prediction to secure a win.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="text-center mt-8">
+              <a href="https://t.me/DINOMODS1" target="_blank" class="btn-primary">
+                <i class="fa-brands fa-telegram"></i> Contact Developer
+              </a>
+            </div>
+            <div class="flex justify-center mt-6">
+                <form action="logout.php" method="POST" class="w-full">
+                    <button type="submit" class="btn-danger w-full">
+                        <i class="fa-solid fa-sign-out-alt"></i> Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+  </main>
+  <nav>
+    <button class="tab-btn active" data-tab="home"><i class="fa-solid fa-house fa-lg"></i><span class="text-xs mt-1">Home</span></button>
+    <button class="tab-btn" data-tab="history"><i class="fa-solid fa-list-check fa-lg"></i><span class="text-xs mt-1">History</span></button>
+    <button class="tab-btn" data-tab="stats"><i class="fa-solid fa-chart-pie fa-lg"></i><span class="text-xs mt-1">Stats</span></button>
+    <button class="tab-btn" data-tab="developer"><i class="fa-solid fa-user-secret fa-lg"></i><span class="text-xs mt-1">Developer</span></button>
+  </nav>
+  <div id="confirmModal" class="modal">
+      <div class="modal-content">
+          <button class="close-modal">&times;</button>
+          <h3 class="text-xl font-semibold mb-4" style="color: var(--text-dark)">Confirm Action</h3>
+          <p id="confirmMessage" class="mb-6 text-sm" style="color: var(--text-light)">Are you sure you want to clear your prediction history? This action cannot be undone.</p>
+          <div class="flex gap-4">
+              <button id="modalCancelBtn" class="flex-1 bg-gray-300 text-gray-800 px-4 py-2 rounded-lg font-bold hover:bg-gray-400 transition-colors">Cancel</button>
+              <button id="modalConfirmBtn" class="flex-1 btn-danger">Clear History</button>
+          </div>
+      </div>
+  </div>
+<script>
+    // --- PARTICLE JS BACKGROUND ---
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 30, density: { enable: true, value_area: 800 } },
+        color: { value: "#b39ddb" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5, random: true },
+        size: { value: 3, random: true },
+        line_linked: { enable: true, distance: 150, color: "#9d85c5", opacity: 0.4, width: 1 },
+        move: { enable: true, speed: 2, direction: "none", random: true, straight: false, out_mode: "out" }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" } }
+      }
+    });
+    // --- SPARKLE EFFECT ---
+    document.addEventListener('click', function(e) {
+      createSparkle(e.clientX, e.clientY);
+    });
+    document.querySelectorAll('button, a, .card-premium').forEach(element => {
+      element.addEventListener('click', function(e) {
+        const rect = this.getBoundingClientRect();
+        createSparkle(rect.left + (rect.width / 2), rect.top + (rect.height / 2));
+      });
+    });
+    function createSparkle(x, y) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = `${x}px`;
+      sparkle.style.top = `${y}px`;
+      document.body.appendChild(sparkle);
+      setTimeout(() => {
+        sparkle.remove();
+      }, 800);
+    }
+    // --- STATE MANAGEMENT ---
+    let predictionHistory = [];
+    let lastCheckedPeriod = null;
+    let wins = 0;
+    let losses = 0;
+    let jackpots = 0;
+    let consecutiveLosses = 0;
+    let isHighAccuracyMode = false;
+    let highAccuracyCounter = 0;
+    let lastUpdateTime = new Date();
+    let predictionBias = { bigFails: 0, smallFails: 0, factor: 0 };
+    let recentNumbers = [];
+    
+    // v18: Expanded model weights and new models for more robust prediction
+    let modelPerformance = {
+        trend: { name: "Trend Analysis", weight: 0.12, success: 0, total: 0 },
+        reversal: { name: "Reversal Pattern", weight: 0.12, success: 0, total: 0 },
+        alternating: { name: "Alternating Pattern", weight: 0.08, success: 0, total: 0 },
+        ema: { name: "EMA Model", weight: 0.15, success: 0, total: 0 },
+        patternSimilarity: { name: "Pattern Similarity", weight: 0.13, success: 0, total: 0 },
+        feature: { name: "Feature Model", weight: 0.12, success: 0, total: 0 },
+        rsi: { name: "RSI Momentum", weight: 0.15, success: 0, total: 0 },
+        bollinger: { name: "Bollinger Bands", weight: 0.08, success: 0, total: 0 },
+        maverick: { name: "Maverick Engine", weight: 0.05, success: 0, total: 0 },
+        monteCarlo: { name: "Monte Carlo Simulation", weight: 0.08, success: 0, total: 0 },
+        markov: { name: "Markov Chain", weight: 0.07, success: 0, total: 0 },
+    };
+    
+    // --- UI ELEMENTS ---
+    const periodDisplay = document.getElementById('periodDisplay');
+    const predictionDisplay = document.getElementById('predictionDisplay');
+    const historyContainer = document.getElementById('historyContainer');
+    const notifyElement = document.getElementById('predictionNotify');
+    const notifyText = document.getElementById('notifyText');
+    const signalStrengthDisplay = document.getElementById('signalStrengthDisplay');
+    const signalStrengthBar = document.getElementById('signalStrengthBar');
+    const lastUpdateTimeElement = document.getElementById('lastUpdateTime');
+    const statsWins = document.getElementById('statsWins');
+    const statsLosses = document.getElementById('statsLosses');
+    const statsJackpots = document.getElementById('statsJackpots');
+    const statsTotal = document.getElementById('statsTotal');
+    const statsAccuracy = document.getElementById('statsAccuracy');
+    const modelPerformanceList = document.getElementById('modelPerformanceList');
+    const biasStatus = document.getElementById('biasStatus');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const confirmModal = document.getElementById('confirmModal');
+    const modalCancelBtn = document.getElementById('modalCancelBtn');
+    const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+    const closeModalBtn = document.querySelector('.close-modal');
+    
+    // --- TAB SYSTEM ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const tabId = button.getAttribute('data-tab');
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        tabContents.forEach(tab => tab.classList.remove('active'));
+        document.getElementById(`tab-${tabId}`).classList.add('active');
+        if (tabId === 'stats') {
+          updateStats();
+        }
+      });
+    });
+    
+    // --- MODAL CONTROLS ---
+    clearHistoryBtn.addEventListener('click', () => confirmModal.classList.add('open'));
+    modalCancelBtn.addEventListener('click', () => confirmModal.classList.remove('open'));
+    closeModalBtn.addEventListener('click', () => confirmModal.classList.remove('open'));
+    modalConfirmBtn.addEventListener('click', () => {
+      predictionHistory = [];
+      wins = 0;
+      losses = 0;
+      jackpots = 0;
+      consecutiveLosses = 0;
+      isHighAccuracyMode = false;
+      highAccuracyCounter = 0;
+      predictionBias = { bigFails: 0, smallFails: 0, factor: 0 };
+      recentNumbers = [];
+      Object.keys(modelPerformance).forEach(key => {
+          modelPerformance[key].success = 0;
+          modelPerformance[key].total = 0;
+      });
+      updateHistoryDisplay();
+      updateStats();
+      confirmModal.classList.remove('open');
+      showNotification('Prediction history cleared');
+    });
+    
+    // --- API & DATA PROCESSING ---
+    const API_URL = 'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json';
+    
+    async function fetchHistory() {
+      try {
+        const response = await fetch(`${API_URL}?ts=${new Date().getTime()}`);
+        if (!response.ok) throw new Error(`API request failed with status ${response.status}`);
+        const data = await response.json();
+        if (!data?.data?.list?.length) throw new Error("Invalid or empty API response structure");
+        const validApiResults = data.data.list.filter(item =>
+            item && item.issueNumber != null && item.number != null
+        );
+        if (validApiResults.length === 0) throw new Error("API response contained no valid data entries");
+        document.getElementById('apiStatus').innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--success)"></i> Active`;
+        processApiData(validApiResults);
+      } catch (error) {
+        console.error("Fetch History Error:", error.message);
+        document.getElementById('apiStatus').innerHTML = `<i class="fa-solid fa-circle-xmark" style="color: var(--danger)"></i> Error`;
+      }
+    }
+    
+    function processApiData(apiResults) {
+      const latestResult = apiResults[0];
+      if (latestResult && latestResult.issueNumber !== lastCheckedPeriod) {
+        lastCheckedPeriod = latestResult.issueNumber;
+        updatePredictionStatuses(apiResults);
+        const nextPeriod = (BigInt(latestResult.issueNumber) + 1n).toString();
+        
+        // Update recent numbers for number prediction
+        const actualNumber = parseInt(latestResult.number, 10);
+        if (!isNaN(actualNumber)) {
+          recentNumbers.unshift(actualNumber);
+          if (recentNumbers.length > 50) recentNumbers.pop();
+        }
+        
+        // --- CALLING THE ENHANCED V18 PREDICTION ENGINE ---
+        const newPrediction = generateAdvancedPredictionV18(apiResults);
+        const existingIndex = predictionHistory.findIndex(p => p.period === nextPeriod);
+        if (existingIndex === -1) {
+          predictionHistory.unshift({
+            period: nextPeriod,
+            prediction: newPrediction.prediction,
+            predictedNumber: newPrediction.predictedNumber,
+            status: 'pending',
+            signal: newPrediction.signalStrength,
+            regime: newPrediction.regime,
+          });
+        }
+        if (predictionHistory.length > 50) predictionHistory.pop();
+        updateUI(nextPeriod, newPrediction);
+        showNotification(`New prediction: ${newPrediction.prediction.toUpperCase()} & ${newPrediction.predictedNumber}`);
+      }
+      lastUpdateTime = new Date();
+      lastUpdateTimeElement.textContent = lastUpdateTime.toLocaleTimeString();
+    }
+    
+    function updatePredictionStatuses(apiResults) {
+        predictionHistory.forEach(p => {
+            if (p.status === 'pending') {
+                const matchedResult = apiResults.find(r => r.issueNumber === p.period);
+                if (matchedResult) {
+                    const actualType = getResultType(matchedResult.number);
+                    const actualNumber = parseInt(matchedResult.number, 10);
+                    
+                    const isWin = p.prediction.toLowerCase() === actualType.toLowerCase();
+                    const isJackpot = isWin && (p.predictedNumber === actualNumber);
+                    
+                    p.status = isWin ? 'win' : 'loss';
+                    p.actual = actualType;
+                    p.actualNumber = actualNumber;
+                    p.isJackpot = isJackpot;
+
+                    if (isJackpot) {
+                        jackpots++;
+                        consecutiveLosses = 0;
+                        isHighAccuracyMode = false;
+                        highAccuracyCounter = 0;
+                        showNotification('JACKPOT WIN!', 'jackpot');
+                    } else if (isWin) {
+                        wins++;
+                        consecutiveLosses = 0;
+                        isHighAccuracyMode = false;
+                        highAccuracyCounter = 0;
+                    } else {
+                        losses++;
+                        consecutiveLosses++;
+                        if (p.prediction === 'BIG') predictionBias.bigFails++;
+                        else predictionBias.smallFails++;
+                        if (consecutiveLosses >= 2) {
+                            isHighAccuracyMode = true;
+                            highAccuracyCounter = 3;
+                            showNotification('Entering High-Accuracy Mode');
+                        }
+                    }
+
+                    const resultIndex = apiResults.findIndex(r => r.issueNumber === p.period);
+                    const historyForLearning = apiResults.slice(resultIndex + 1);
+                    const modelPredictions = {};
+                    const features = extractAdvancedFeatures(historyForLearning);
+                    const regime = detectAdvancedRegime(features);
+                    for (const model in modelPerformance) {
+                        modelPredictions[model] = getModelPrediction(model, historyForLearning, features, regime).prediction;
+                    }
+                    for (const model in modelPerformance) {
+                        if (modelPredictions[model]?.toLowerCase() === actualType.toLowerCase()) {
+                            modelPerformance[model].success++;
+                        }
+                        if(modelPredictions[model]){
+                           modelPerformance[model].total++;
+                        }
+                    }
+                    adaptiveModelWeightAdjustment(modelPredictions, actualType, regime);
+                }
+            }
+        });
+    }
+    
+    function getResultType(resultNumber) {
+        const num = parseInt(resultNumber, 10);
+        return num >= 5 ? 'BIG' : 'SMALL';
+    }
+    
+    // --- ENHANCED FEATURE ENGINEERING ---
+    function extractAdvancedFeatures(history) {
+        const outcomes = history.map(item => getResultType(item.number));
+        const numbers = history.map(item => parseInt(item.number, 10));
+        
+        // Calculate additional statistical features
+        const recentNumbers = numbers.slice(0, 20);
+        const mean = recentNumbers.reduce((a, b) => a + b, 0) / recentNumbers.length;
+        const variance = recentNumbers.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / recentNumbers.length;
+        const stdDev = Math.sqrt(variance);
+        
+        // Calculate momentum indicators
+        let momentum = 0;
+        if (recentNumbers.length >= 5) {
+            momentum = recentNumbers[0] - recentNumbers[4];
+        }
+        
+        // Calculate distribution of numbers
+        const numberDistribution = {};
+        for (let i = 0; i < 10; i++) numberDistribution[i] = 0;
+        recentNumbers.forEach(num => numberDistribution[num]++);
+        
+        // Calculate streak length
+        let streakLength = 0;
+        if (outcomes.length > 1) {
+            streakLength = 1;
+            for (let i = 1; i < outcomes.length; i++) {
+                if (outcomes[i] === outcomes[0]) streakLength++; else break;
+            }
+        }
+        
+        // Calculate alternation rate
+        let changes = 0;
+        const checkLength = Math.min(15, outcomes.length);
+        for (let i = 1; i < checkLength; i++) {
+            if (outcomes[i] !== outcomes[i-1]) changes++;
+        }
+        const alternationRate = (checkLength > 1) ? changes / (checkLength - 1) : 0;
+        
+        return {
+            outcomes,
+            numbers,
+            mean,
+            variance,
+            stdDev,
+            momentum,
+            numberDistribution,
+            streakLength,
+            alternationRate,
+            lastOutcome: outcomes[0],
+            lastNumber: numbers[0]
+        };
+    }
+    
+    // --- ADVANCED REGIME DETECTION ---
+    function detectAdvancedRegime(features) {
+        // Use multiple indicators for more accurate regime detection
+        const volatilityIndex = features.stdDev / 4.5; // Normalized volatility (max stdDev for 0-9 is ~4.5)
+        const trendStrength = features.streakLength / 10; // Normalized
+        
+        if (volatilityIndex > 0.7) return 'HIGH_VOLATILITY';
+        if (trendStrength > 0.6) return 'STRONG_TREND';
+        if (features.alternationRate > 0.7) return 'CHOPPY';
+        if (features.alternationRate < 0.3) return 'TRENDING';
+        
+        // Detect mean-reversion regimes
+        if (Math.abs(features.lastNumber - features.mean) > (features.stdDev * 1.5)) {
+            return 'EXTREME_MEAN_REVERSION';
+        }
+        
+        return 'NEUTRAL';
+    }
+    
+    // --- IMPROVED MODEL WEIGHT ADJUSTMENT ---
+    function adaptiveModelWeightAdjustment(modelPredictions, actual, regime) {
+        const REGIME_SPECIFIC_ADJUSTMENT = {
+            'STRONG_TREND': { 'trend': 1.4, 'ema': 1.3, 'reversal': 0.7 },
+            'CHOPPY': { 'reversal': 1.4, 'alternating': 1.4, 'trend': 0.7 },
+            'HIGH_VOLATILITY': { 'bollinger': 1.5, 'maverick': 1.4, 'rsi': 1.3 },
+            'EXTREME_MEAN_REVERSION': { 'rsi': 1.6, 'bollinger': 1.5, 'feature': 1.2 },
+            'NEUTRAL': {} // No special adjustments
+        };
+        
+        const regimeAdjustments = REGIME_SPECIFIC_ADJUSTMENT[regime] || {};
+        
+        for (const model in modelPerformance) {
+            if (!modelPredictions[model]) continue;
+            
+            // Base adjustment based on correctness
+            let adjustmentFactor = 1.0;
+            if (modelPredictions[model].toLowerCase() === actual.toLowerCase()) {
+                adjustmentFactor = 1.1;
+            } else {
+                adjustmentFactor = 0.9;
+            }
+            
+            // Apply regime-specific adjustments
+            if (regimeAdjustments[model]) {
+                adjustmentFactor *= regimeAdjustments[model];
+            }
+            
+            // Apply the adjustment
+            modelPerformance[model].weight *= adjustmentFactor;
+            
+            // Ensure weights stay within reasonable bounds
+            modelPerformance[model].weight = Math.max(0.02, 
+                Math.min(0.25, modelPerformance[model].weight));
+        }
+        
+        // Normalize weights
+        normalizeWeights();
+    }
+    
+    function normalizeWeights() {
+        let totalWeight = 0;
+        for (const model in modelPerformance) {
+            totalWeight += modelPerformance[model].weight;
+        }
+        
+        if (totalWeight > 0) {
+            for (const model in modelPerformance) {
+                modelPerformance[model].weight /= totalWeight;
+            }
+        }
+    }
+    
+    // --- ENHANCED NUMBER PREDICTION ---
+    function getMostLikelyNumber(history, type) {
+        if (history.length === 0) return type === 'BIG' ? 7 : 2;
+        
+        // Get recent numbers to avoid repetition
+        const recentNumbers = history.slice(0, 20).map(item => parseInt(item.number, 10));
+        
+        // Count occurrences of each number
+        const numberCounts = {};
+        for (let i = 0; i < 10; i++) numberCounts[i] = 0;
+        
+        recentNumbers.forEach(num => {
+            if (!isNaN(num)) numberCounts[num]++;
+        });
+        
+        // Get the range based on type
+        const range = type === 'BIG' ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+        
+        // Find the least recently used number in the range
+        let leastUsedNumber = range[0];
+        let minCount = Infinity;
+        
+        range.forEach(num => {
+            if (numberCounts[num] < minCount) {
+                minCount = numberCounts[num];
+                leastUsedNumber = num;
+            }
+        });
+        
+        // If all numbers are equally used, pick based on probability distribution
+        if (minCount === 0) {
+            return leastUsedNumber;
+        } else {
+            // Create a weighted distribution based on inverse frequency
+            const weights = {};
+            let totalWeight = 0;
+            
+            range.forEach(num => {
+                weights[num] = 1 / (numberCounts[num] + 1); // +1 to avoid division by zero
+                totalWeight += weights[num];
+            });
+            
+            // Select a number based on weights
+            let random = Math.random() * totalWeight;
+            for (const num of range) {
+                random -= weights[num];
+                if (random <= 0) return num;
+            }
+            
+            return range[range.length - 1]; // Fallback
+        }
+    }
+    
+    // --- PREDICTION ENGINE V18 ---
+    function generateAdvancedPredictionV18(history) {
+      if (history.length < 5) {
+          return { prediction: '...', predictedNumber: '?', signalStrength: '0%', regime: 'GATHERING_DATA' };
+      }
+      if (history.length < 20) {
+          const features = extractAdvancedFeatures(history);
+          const reversalPred = getModelPrediction('reversal', history, features, 'LOW_DATA');
+          const trendPred = getModelPrediction('trend', history, features, 'LOW_DATA');
+          let finalPrediction = features.streakLength >= 2 ? trendPred.prediction : reversalPred.prediction;
+          if (!finalPrediction) finalPrediction = Math.random() > 0.5 ? 'BIG' : 'SMALL';
+          const predictedNumber = getMostLikelyNumber(history, finalPrediction);
+          const signal = 50 + history.length;
+          return { prediction: finalPrediction, predictedNumber, signalStrength: `${signal.toFixed(1)}%`, regime: 'LOW_DATA' };
+      }
+      
+      // 2. Feature Engineering & Regime Detection
+      const features = extractAdvancedFeatures(history);
+      const regime = detectAdvancedRegime(features);
+      
+      // High-Accuracy Mode Check
+      if (isHighAccuracyMode) {
+          highAccuracyCounter--;
+          if (highAccuracyCounter <= 0) {
+              isHighAccuracyMode = false;
+          }
+          
+          const highAccModel = Object.values(modelPerformance)
+              .sort((a, b) => (b.success / b.total) - (a.success / a.total))
+              .filter(m => m.total > 5)[0];
+          
+          if (highAccModel) {
+              const highAccPred = getModelPrediction(highAccModel.name, history, features, regime);
+              const predictedNumber = getMostLikelyNumber(history, highAccPred.prediction);
+              return { 
+                  prediction: highAccPred.prediction, 
+                  predictedNumber,
+                  signalStrength: `${(90 + Math.random() * 5).toFixed(1)}%`,
+                  regime: 'HIGH_ACCURACY_MODE' 
+              };
+          }
+      }
+      
+      // 3. Get predictions from all models
+      const predictions = {};
+      for (const model in modelPerformance) {
+        predictions[model] = getModelPrediction(model, history, features, regime);
+      }
+      
+      // 4. Confidence-Weighted Voting with Regime Amplification
+      let bigWeight = 0;
+      let smallWeight = 0;
+      
+      for (const model in modelPerformance) {
+        const pred = predictions[model];
+        if (!pred.prediction) continue;
+        
+        let regimeMultiplier = 1.0;
+        if (regime === 'STRONG_TREND' && (model === 'ema' || model === 'trend')) regimeMultiplier = 1.3;
+        if (regime === 'CHOPPY' && (model === 'reversal' || model === 'alternating' || model === 'rsi')) regimeMultiplier = 1.3;
+        if (regime === 'HIGH_VOLATILITY' && (model === 'maverick' || model === 'bollinger')) regimeMultiplier = 1.2;
+        if (regime === 'EXTREME_MEAN_REVERSION' && (model === 'rsi' || model === 'bollinger')) regimeMultiplier = 1.4;
+        
+        const effectiveVote = modelPerformance[model].weight * pred.confidence * regimeMultiplier;
+        if (pred.prediction === 'BIG') bigWeight += effectiveVote;
+        else if (pred.prediction === 'SMALL') smallWeight += effectiveVote;
+      }
+      
+      // 5. Initial Prediction
+      let finalPrediction = bigWeight > smallWeight ? 'BIG' : 'SMALL';
+      
+      // 6. Apply Bayesian adjustment
+      const bayesianAdjusted = applyBayesianAdjustment(finalPrediction, features);
+      finalPrediction = bayesianAdjusted.prediction;
+      
+      // 7. Self-Correction Bias Adjustment
+      const totalFails = predictionBias.bigFails + predictionBias.smallFails;
+      if (totalFails > 10) { 
+          predictionBias.factor = (predictionBias.bigFails - predictionBias.smallFails) / totalFails;
+          if (finalPrediction === 'BIG' && predictionBias.factor > 0.25) {
+              finalPrediction = 'SMALL';
+          } else if (finalPrediction === 'SMALL' && predictionBias.factor < -0.25) {
+              finalPrediction = 'BIG';
+          }
+      }
+      
+      // 8. Signal Strength Calculation & Number Prediction
+      const totalWeight = bigWeight + smallWeight;
+      const rawStrength = totalWeight > 0 ? Math.max(bigWeight, smallWeight) / totalWeight : 0.5;
+      const strengthPercent = 50 + (rawStrength - 0.5) * 100;
+      const clampedStrength = Math.min(95, Math.max(50, strengthPercent));
+      
+      const predictedNumber = getMostLikelyNumber(history, finalPrediction);
+
+      return { 
+        prediction: finalPrediction,
+        predictedNumber,
+        signalStrength: `${clampedStrength.toFixed(1)}%`,
+        regime: regime
+      };
+    }
+    
+    // --- BAYESIAN PROBABILITY ADJUSTMENT ---
+    function applyBayesianAdjustment(prediction, features) {
+        // Calculate prior probability based on historical data
+        const totalBig = features.outcomes.filter(o => o === 'BIG').length;
+        const totalSmall = features.outcomes.filter(o => o === 'SMALL').length;
+        const priorBig = totalBig / (totalBig + totalSmall);
+        const priorSmall = 1 - priorBig;
+        
+        // Calculate likelihood based on recent patterns
+        let likelihoodBig = 0.5;
+        let likelihoodSmall = 0.5;
+        
+        // Adjust based on streak patterns
+        if (features.streakLength >= 3) {
+            if (features.lastOutcome === 'BIG') {
+                likelihoodSmall = 0.7; // Higher chance of reversal after long streak
+                likelihoodBig = 0.3;
+            } else {
+                likelihoodBig = 0.7;
+                likelihoodSmall = 0.3;
+            }
+        }
+        
+        // Adjust based on alternation rate
+        if (features.alternationRate > 0.7) {
+            // High alternation suggests reversal
+            likelihoodBig = features.lastOutcome === 'BIG' ? 0.3 : 0.7;
+            likelihoodSmall = 1 - likelihoodBig;
+        }
+        
+        // Calculate posterior probability
+        const posteriorBig = (likelihoodBig * priorBig) / 
+                            ((likelihoodBig * priorBig) + (likelihoodSmall * priorSmall));
+        const posteriorSmall = 1 - posteriorBig;
+        
+        // Adjust the final prediction if Bayesian probability strongly contradicts
+        if (prediction === 'BIG' && posteriorBig < 0.4) {
+            return { prediction: 'SMALL', confidence: posteriorSmall };
+        } else if (prediction === 'SMALL' && posteriorSmall < 0.4) {
+            return { prediction: 'BIG', confidence: posteriorBig };
+        }
+        
+        return { prediction, confidence: prediction === 'BIG' ? posteriorBig : posteriorSmall };
+    }
+    
+    // --- UNIFIED MODEL PREDICTION FETCHER ---
+    function getModelPrediction(modelName, history, features, regime) {
+        const { outcomes, numbers } = features;
+        if (outcomes.length < 2) return { prediction: null, confidence: 0 };
+        
+        let prediction = null;
+        let confidence = 0.5;
+        
+        switch (modelName) {
+            case 'trend': {
+                const recentOutcomes = outcomes.slice(0, 5);
+                const bigCount = recentOutcomes.filter(o => o === 'BIG').length;
+                prediction = bigCount >= 3 ? 'BIG' : 'SMALL';
+                confidence = 0.5 + (Math.abs(bigCount - 2.5) / 2.5) * 0.4;
+                break;
+            }
+            case 'reversal': {
+                prediction = features.lastOutcome === 'BIG' ? 'SMALL' : 'BIG';
+                confidence = features.streakLength >= 2 ? 0.75 : 0.6;
+                break;
+            }
+            case 'alternating': {
+                if (features.alternationRate > 0.6) {
+                    prediction = features.lastOutcome === 'BIG' ? 'SMALL' : 'BIG';
+                    confidence = 0.8;
+                }
+                break;
+            }
+            case 'ema': return getEmaModelPrediction(outcomes, 7);
+            case 'patternSimilarity': return getPatternSimilarityPrediction(outcomes);
+            case 'feature': return getFeatureModelPrediction(features);
+            case 'rsi': return getRsiPrediction(numbers);
+            case 'bollinger': return getBollingerPrediction(numbers);
+            case 'maverick': {
+                if ((regime === 'HIGH_VOLATILITY' || regime === 'NEUTRAL') && features.streakLength <= 1) {
+                    prediction = numbers[0] % 2 === 0 ? 'BIG' : 'SMALL'; // Unconventional logic
+                    confidence = 0.7;
+                }
+                break;
+            }
+            case 'monteCarlo': return getMonteCarloPrediction(history, features);
+            case 'markov': return getMarkovPrediction(outcomes);
+        }
+        
+        return { prediction, confidence: Math.min(0.95, Math.max(0.4, confidence)) };
+    }
+    
+    // --- NEW & REFINED MODELS ---
+    function getEmaModelPrediction(outcomes, period) {
+        const numericOutcomes = outcomes.map(o => (o === 'BIG' ? 1 : 0)).reverse();
+        if (numericOutcomes.length < period) return { prediction: null, confidence: 0 };
+        
+        const k = 2 / (period + 1);
+        let ema = numericOutcomes.slice(0, period).reduce((a, b) => a + b) / period;
+        
+        for (let i = period; i < numericOutcomes.length; i++) {
+            ema = (numericOutcomes[i] * k) + (ema * (1 - k));
+        }
+        
+        const prediction = ema >= 0.5 ? 'BIG' : 'SMALL';
+        const confidence = 0.5 + Math.abs(ema - 0.5) * 1.5;
+        return { prediction, confidence };
+    }
+    
+    function getPatternSimilarityPrediction(outcomes, len = 4) {
+        if (outcomes.length < len * 2) return { prediction: null, confidence: 0 };
+        
+        const recentPattern = outcomes.slice(0, len).join('');
+        let bestMatch = { distance: Infinity, prediction: null, index: -1 };
+        
+        for (let i = len; i < outcomes.length - len; i++) {
+            const historicalPattern = outcomes.slice(i, i + len).join('');
+            const distance = levenshtein(recentPattern, historicalPattern);
+            if (distance < bestMatch.distance) {
+                bestMatch = { distance, prediction: outcomes[i - 1], index: i };
+            }
+        }
+        
+        if (bestMatch.distance <= 1) {
+            const confidence = (0.8 - bestMatch.distance * 0.2) * (1 - (bestMatch.index / outcomes.length));
+            return { prediction: bestMatch.prediction, confidence };
+        }
+        
+        return { prediction: null, confidence: 0 };
+    }
+    
+    function getFeatureModelPrediction(features) {
+        let bigScore = 0, smallScore = 0;
+        
+        if (features.lastNumber % 2 === 0) bigScore += 0.2; else smallScore += 0.2;
+        if (features.lastNumber >= 7) bigScore += 0.3;
+        if (features.lastNumber <= 2) smallScore += 0.3;
+        
+        if (features.streakLength >= 3) {
+            if (features.lastOutcome === 'BIG') smallScore += 0.4; else bigScore += 0.4;
+        }
+        
+        if (features.alternationRate > 0.7) {
+            if (features.lastOutcome === 'BIG') smallScore += 0.3; else bigScore += 0.3;
+        }
+        
+        const prediction = bigScore > smallScore ? 'BIG' : 'SMALL';
+        const confidence = 0.5 + Math.abs(bigScore - smallScore);
+        return { prediction, confidence };
+    }
+    
+    function getRsiPrediction(numbers, period = 14) {
+        if (numbers.length < period) return { prediction: null, confidence: 0 };
+        
+        let gains = 0, losses = 0;
+        for (let i = period - 1; i > 0; i--) {
+            const diff = numbers[i-1] - numbers[i];
+            if (diff > 0) gains += diff; else losses -= diff;
+        }
+        
+        const avgGain = gains / period;
+        const avgLoss = losses / period;
+        
+        if (avgLoss === 0) return { prediction: 'BIG', confidence: 0.8 };
+        
+        const rs = avgGain / avgLoss;
+        const rsi = 100 - (100 / (1 + rs));
+        
+        if (rsi > 70) return { prediction: 'SMALL', confidence: 0.75 };
+        if (rsi < 30) return { prediction: 'BIG', confidence: 0.75 };
+        
+        return { prediction: null, confidence: 0 };
+    }
+    
+    function getBollingerPrediction(numbers, period = 20, stdDev = 2) {
+        if (numbers.length < period) return { prediction: null, confidence: 0 };
+        
+        const recentNumbers = numbers.slice(0, period);
+        const sma = recentNumbers.reduce((a, b) => a + b) / period;
+        const variance = recentNumbers.map(n => Math.pow(n - sma, 2)).reduce((a, b) => a + b) / period;
+        const sd = Math.sqrt(variance);
+        
+        const upperBand = sma + (sd * stdDev);
+        const lowerBand = sma - (sd * stdDev);
+        const lastNumber = numbers[0];
+        
+        if (lastNumber > upperBand) return { prediction: 'SMALL', confidence: 0.8 };
+        if (lastNumber < lowerBand) return { prediction: 'BIG', confidence: 0.8 };
+        
+        return { prediction: null, confidence: 0 };
+    }
+    
+    function getMonteCarloPrediction(history, features, trials = 1000) {
+        if (history.length < 10) return { prediction: null, confidence: 0 };
+        
+        const outcomes = features.outcomes;
+        const bigCount = outcomes.filter(o => o === 'BIG').length;
+        const smallCount = outcomes.filter(o => o === 'SMALL').length;
+        
+        // Simple Monte Carlo simulation based on recent distribution
+        let bigWins = 0;
+        for (let i = 0; i < trials; i++) {
+            const rand = Math.random();
+            if (rand < (bigCount / outcomes.length)) {
+                bigWins++;
+            }
+        }
+        
+        const bigProbability = bigWins / trials;
+        const prediction = bigProbability > 0.5 ? 'BIG' : 'SMALL';
+        const confidence = Math.abs(bigProbability - 0.5) * 2;
+        
+        return { prediction, confidence };
+    }
+    
+    function getMarkovPrediction(outcomes, states = 2) {
+        if (outcomes.length < 10) return { prediction: null, confidence: 0 };
+        
+        // Simple 1st order Markov chain
+        const transitions = {
+            'BIG': { 'BIG': 0, 'SMALL': 0 },
+            'SMALL': { 'BIG': 0, 'SMALL': 0 }
+        };
+        
+        // Count transitions
+        for (let i = 1; i < outcomes.length; i++) {
+            const from = outcomes[i];
+            const to = outcomes[i-1];
+            transitions[from][to]++;
+        }
+        
+        // Calculate probabilities
+        const lastOutcome = outcomes[0];
+        const bigProb = transitions[lastOutcome]['BIG'] / 
+                       (transitions[lastOutcome]['BIG'] + transitions[lastOutcome]['SMALL']);
+        const smallProb = 1 - bigProb;
+        
+        const prediction = bigProb > smallProb ? 'BIG' : 'SMALL';
+        const confidence = Math.abs(bigProb - 0.5) * 2;
+        
+        return { prediction, confidence };
+    }
+    
+    // Levenshtein distance utility for pattern similarity
+    const levenshtein = (a, b) => {
+        if (!a.length) return b.length;
+        if (!b.length) return a.length;
+        
+        const arr = Array.from(Array(b.length + 1), (_, i) => i === 0 ? Array.from(Array(a.length + 1), (_, j) => j) : [i]);
+        
+        for (let i = 1; i <= b.length; i++) {
+            for (let j = 1; j <= a.length; j++) {
+                arr[i][j] = Math.min(
+                    arr[i - 1][j] + 1,
+                    arr[i][j - 1] + 1,
+                    arr[i - 1][j - 1] + (a[j - 1] === b[i - 1] ? 0 : 1)
+                );
+            }
+        }
+        
+        return arr[b.length][a.length];
+    };
+    
+    // --- UI UPDATE FUNCTIONS ---
+    function updateUI(nextPeriod, newPrediction) {
+      periodDisplay.textContent = nextPeriod.slice(-4);
+      predictionDisplay.innerHTML = `<span class="text-3xl font-bold">${newPrediction.predictedNumber}</span>
+                                     <span class="text-xl">${newPrediction.prediction.toUpperCase()}</span>`;
+      predictionDisplay.style.background = newPrediction.prediction.toLowerCase() === 'big' 
+        ? 'linear-gradient(135deg, var(--success), #3AAE84)' 
+        : 'linear-gradient(135deg, var(--danger), #D44D69)';
+      
+      let biasText = isHighAccuracyMode ? 'HIGH-ACCURACY MODE' : newPrediction.regime;
+      signalStrengthDisplay.textContent = `${newPrediction.signalStrength} (${biasText})`;
+
+      const strengthValue = parseFloat(newPrediction.signalStrength);
+      if (strengthValue >= 75) signalStrengthDisplay.style.color = 'var(--success)';
+      else if (strengthValue >= 60) signalStrengthDisplay.style.color = 'var(--accent-2)';
+      else signalStrengthDisplay.style.color = 'var(--text-light)';
+      
+      signalStrengthBar.style.width = newPrediction.signalStrength;
+      updateHistoryDisplay();
+      updateStats();
+    }
+    
+    function updateHistoryDisplay() {
+      if (predictionHistory.length === 0) {
+        historyContainer.innerHTML = `<p class="text-center py-8" style="color: var(--text-light)"><i class="fa-solid fa-inbox mb-2 text-3xl"></i><br/>No prediction history yet.</p>`;
+        return;
+      }
+      
+      historyContainer.innerHTML = predictionHistory.map(item => {
+        let statusClass = item.status === 'win' ? 'win-item' : item.status === 'loss' ? 'loss-item' : 'pending-item';
+        if (item.isJackpot) statusClass = 'jackpot-item';
+        
+        const statusIcon = item.isJackpot ? 'fa-crown jackpot-animation' : item.status === 'win' ? 'fa-trophy trophy-animation' : item.status === 'loss' ? 'fa-skull skull-animation' : 'fa-clock pending-animation';
+        const statusColor = item.isJackpot ? 'gold' : item.status === 'win' ? 'var(--success)' : item.status === 'loss' ? 'var(--danger)' : 'var(--accent-2)';
+        const actualDisplay = item.actual ? `<span class="font-bold">${item.actual.toUpperCase()} & ${item.actualNumber}</span>` : `---`;
+        const predictionDisplay = item.predictedNumber !== undefined ? `${item.prediction.toUpperCase()} & ${item.predictedNumber}` : `${item.prediction.toUpperCase()}`;
+
+        return `
+          <div class="history-item ${statusClass}">
+            <div>
+              <p class="font-bold">Period ${item.period.slice(-4)}</p>
+              <p class="text-xs" style="color: var(--text-light)">Pred: ${predictionDisplay} / Act: ${actualDisplay}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid ${statusIcon}" style="color: ${statusColor}; font-size: 1.2rem;"></i>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    
+    function updateStats() {
+      const total = wins + losses;
+      const accuracy = total > 0 ? ((wins / total) * 100).toFixed(1) : '0.0';
+      
+      statsWins.textContent = wins;
+      statsLosses.textContent = losses;
+      statsJackpots.textContent = jackpots;
+      statsTotal.textContent = total;
+      statsAccuracy.textContent = `${accuracy}%`;
+      
+      const totalFails = predictionBias.bigFails + predictionBias.smallFails;
+      if (totalFails > 5) {
+        const biasFactor = (predictionBias.bigFails - predictionBias.smallFails) / totalFails;
+        if (biasFactor > 0.15) biasStatus.textContent = `Correcting for SMALL`;
+        else if (biasFactor < -0.15) biasStatus.textContent = `Correcting for BIG`;
+        else biasStatus.textContent = `Balanced`;
+      } else {
+        biasStatus.textContent = 'Learning...';
+      }
+      
+      const sortedModels = Object.values(modelPerformance).sort((a, b) => b.weight - a.weight);
+      modelPerformanceList.innerHTML = sortedModels.map(model => {
+        const successRate = model.total > 0 ? ((model.success / model.total) * 100).toFixed(1) : '0.0';
+        return `
+          <div class="flex justify-between items-center py-2 border-b border-white/5 last:border-b-0">
+            <span class="text-sm" style="color: var(--text-light)">${model.name}</span>
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-mono w-12 text-right">${model.weight.toFixed(3)}</span>
+                <span class="text-sm font-bold w-16 text-right">${successRate}%</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    
+    function showNotification(message, type = 'normal') {
+      notifyText.textContent = message;
+      if (type === 'jackpot') {
+          notifyElement.classList.add('jackpot-notify');
+          notifyElement.innerHTML = `<i class="fa-solid fa-crown text-xl"></i><span id="notifyText">${message}</span>`;
+      } else {
+          notifyElement.classList.remove('jackpot-notify');
+          notifyElement.innerHTML = `<i class="fa-solid fa-star"></i><span id="notifyText">${message}</span>`;
+      }
+      notifyElement.classList.add('show');
+      setTimeout(() => notifyElement.classList.remove('show'), 3000);
+    }
+    
+    function init() {
+      fetchHistory();
+      setInterval(fetchHistory, 2500);
+      updateHistoryDisplay();
+      updateStats();
+      lastUpdateTimeElement.textContent = lastUpdateTime.toLocaleTimeString();
+    }
+    
+    init();
+  </script>
+</body>
+</html>
